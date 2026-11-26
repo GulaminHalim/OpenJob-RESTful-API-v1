@@ -6,7 +6,7 @@ import { NotFoundError } from '../../../exceptions/index.js';
 import Producer from '../../../services/rabbitmq/producer.js';
 
 class ApplicationController {
-  // 1. POST /applications
+  //  -- 1. POST /applications --
   async createApplication(req, res, next) {
     try {
       const id = `application-${nanoid(16)}`;
