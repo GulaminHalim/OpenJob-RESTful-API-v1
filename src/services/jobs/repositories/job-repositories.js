@@ -13,7 +13,9 @@ class JobRepositories {
       SELECT
         jobs.id,
         jobs.company_id,
+        companies.name AS company_name,
         jobs.category_id,
+        categories.name AS category_name,
         jobs.title,
         jobs.description,
         jobs.job_type,
@@ -25,6 +27,10 @@ class JobRepositories {
         jobs.is_salary_visible,
         jobs.status
       FROM jobs
+      INNER JOIN companies
+        ON jobs.company_id = companies.id
+      LEFT JOIN categories
+        ON jobs.category_id = categories.id
       WHERE ($1::TEXT IS NULL OR jobs.title ILIKE $1)
       ORDER BY jobs.created_at DESC
     `,

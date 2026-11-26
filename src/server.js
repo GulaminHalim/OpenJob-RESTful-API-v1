@@ -1,5 +1,6 @@
 import server from './server/index.js';
 import Producer from './services/rabbitmq/producer.js';
+import cors from 'cors';
 
 const port = process.env.PORT;
 const host = process.env.HOST;
